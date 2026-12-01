@@ -19,7 +19,7 @@ try {
     $priorIntegration = $env:INTEGRATION_TESTS
     try {
       $env:INTEGRATION_TESTS = 'true'
-      Invoke-Check 'Real isolated Mongo/Azurite' { node --test --test-name-pattern='durable queue integration|real Mongo persists engine' server/test/webhook.test.js server/test/agent.integration.test.js }
+      Invoke-Check 'Real isolated Mongo/Azurite' { node --test --test-name-pattern='durable queue integration|real Mongo persists engine|four-account onboarding' server/test/webhook.test.js server/test/agent.integration.test.js server/test/multi-account.test.js }
     } finally { $env:INTEGRATION_TESTS = $priorIntegration }
   }
   if ($Docker) {
