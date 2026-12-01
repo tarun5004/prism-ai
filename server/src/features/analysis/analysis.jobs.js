@@ -7,6 +7,11 @@ import { analyzePullRequest } from './analysis.service.js';
 import { installationToken, consumeReviewBudget, githubRequest } from '../pullRequest/github.app.js';
 import { getReviewControl } from '../pullRequest/review.controls.js';
 
+// Job polling exposes only known categories, never upstream error text.
+const reviewFailureCodes = new Set(['INVALID_PR_URL', 'REVISION_CHANGED', 'REPORT_TOO_LARGE',
+  'GITHUB_TIMEOUT', 'GITHUB_AUTH', 'GITHUB_ACCESS', 'GITHUB_NOT_FOUND', 'GITHUB_RATE_LIMIT',
+  'GITHUB_UNAVAILABLE', 'REVIEW_POLICY_INVALID']);
+
 function getReviewQueue() {
   const options = { retryOptions: { maxTries: 1, tryTimeoutInMs: 5000 } };
   if (process.env.AZURE_STORAGE_CONNECTION_STRING) return new QueueClient(process.env.AZURE_STORAGE_CONNECTION_STRING, process.env.AZURE_REVIEW_QUEUE_NAME || 'prism-reviews', options);
@@ -62,6 +67,7 @@ async function processNextReview({ queue, analyze = analyzePullRequest, getToken
     if (!existing || existing.status !== 'running') await remove();
     return { status: existing?.status || 'missing', id };
   }
+  let failureCode = 'REVIEW_FAILED';
   try {
     const existing = await findAnalysis(id);
     if (existing && existing.status !== 'completed') throw Error('A failed saved report requires a fresh review.');
@@ -78,13 +84,16 @@ async function processNextReview({ queue, analyze = analyzePullRequest, getToken
       const result = await analyze(url, { ...options, reviewEngine: options.reviewEngine || 'legacy', id, githubToken, resume: Boolean(resumeId) });
       if (result.body?.errorCode === 'INTERRUPTED_MODEL_REQUEST') throw Object.assign(Error('Uncertain review.'), { code: 'INTERRUPTED_MODEL_REQUEST' });
       if (result.body?.status === 'skipped') { await finishReviewJob(id, owner, 'skipped'); await remove(); return { status: 'skipped', id }; }
-      if (result.body?.status !== 'completed') throw Error('Review did not complete.');
+      if (result.body?.status !== 'completed') {
+        if (reviewFailureCodes.has(result.body?.errorCode)) failureCode = result.body.errorCode;
+        throw Error('Review did not complete.');
+      }
     }
     await finishReviewJob(id, owner, 'completed');
   } catch (error) {
     // Retain an inspectable failure; queue replay must not repeat a model request.
     if (error.code === 'INTERRUPTED_MODEL_REQUEST') await markReviewJobUnknown(id, owner, error.code);
-    else await finishReviewJob(id, owner, 'failed', 'REVIEW_FAILED');
+    else await finishReviewJob(id, owner, 'failed', failureCode);
   }
   await remove();
   return { status: (await findReviewJob(id)).status, id };

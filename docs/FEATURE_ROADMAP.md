@@ -445,3 +445,42 @@ Reference: [Google Gemini troubleshooting and bounded retry guidance](https://ai
 - One subsequent independent revision `83347b2` changed the fixture boundary. Job `webhook-d165673b9f75e077dae9d03e74490ad0169684f028ff9afdb6b8827247dbfd95` completed through the real Azure queue/worker/private Python/Gemini flow. AI status **completed**, valid review present, one supported medium-severity AI finding on line5 plus one rule signal,2Gemini requests,9,002ms and3,283 reported total tokens. The model correctly suggested `return now < expires_at`. It needed no extra tools for this self-contained diff. Pricing remains unknown.
 - The actual notification path rechecked the user's repository access and verified GitHub email, sent through the configured Azure SMTP transport, and persisted `emailNotification.status = sent`. This is an automatic review notification, separate from the direct SMTP test. The owner subsequently confirmed inbox receipt of `PRism AI review ready`, completing this selected-repository review-notification acceptance.
 - Browser control became unavailable during the follow-up, so final new-report rendering was not inspected in that browser. Existing browser login/preference evidence, live database/report metadata and notification outcome are separate proofs. No additional model requests are planned for this verification. Source/runtime configuration did not change in this follow-up; no redeployment was needed.
+
+### 2026-12-01: four-account onboarding and failure regression checks — local fix
+
+- Added `server/test/multi-account.test.js`: four synthetic identities with independent OAuth state/cookies, two Selected and two All installation discovery responses. They use the same PR number/base/head SHAs and overlapping paths. Real route handlers, App token signing, worker, revision/context preparation, Node LangGraph workflow, validation and report-access checks run. GitHub and private-agent responses are explicitly scripted; these are **not four newly created GitHub accounts or four live Gemini reviews**.
+- Normal tests use in-memory persistence/queue. `INTEGRATION_TESTS=true` repeats the matrix with real isolated MongoDB storage and Azurite Queue. The test deletes only its random `prism_accounts_*` database/queue. It does not use Atlas or the production queue. Standalone HTTP clients are separate from actual browser/GitHub consent screens.
+- Four concurrent Python FastAPI requests separately execute the real LangGraph and `read_source_window` tool with identical source IDs but account-specific content. Three complete with their own scope; one injected uncertain provider outcome returns504 without contaminating the others. Provider output is scripted; this checks graph/context isolation, not live model bug-detection quality.
+
+| Reproduction | Observed/expected outcome |
+| --- | --- |
+| Four independent logins, Selected/All access, simultaneous signed PRs without browser cookies | Four isolated completed reports; each user sees only their reports/jobs; GitHub credentials stay out of the Python snapshot |
+| Repeated deliveries of the same revision | Existing job/report reused; no second inference |
+| GitHub retrieval timeout / denied access | Failed report and job retain `GITHUB_TIMEOUT` / `GITHUB_ACCESS`; no model request |
+| Agent HTTP504 with `MODEL_REQUEST_UNCERTAIN` | Job `unknown`, `INTERRUPTED_MODEL_REQUEST`; no invented report or automatic replay |
+| Malformed agent response | Saved rules remain available; AI status `unavailable`, `AGENT_RESPONSE_INVALID` |
+| Source context unavailable | Supplied diff remains reviewable; three explicit context omissions retained; no fabricated source window |
+| Queue send outage | HTTP503 rather than false acceptance; a later redelivery completes the unsent job |
+| Unknown/private upstream failure string | Public job status contains only `REVIEW_FAILED` |
+| New PR revision following a failed/unknown run | A new job can complete; the earlier uncertain revision is not replayed |
+
+- **Reproduced/fixed:** `analysis.jobs.js` previously replaced known GitHub failure categories with generic `REVIEW_FAILED`. Two new assertions failed first, then passed after retaining only an allowlist of safe report error codes for job polling. Unknown error text still cannot escape. This improves diagnosis; it does not eliminate provider timeouts or prove the friend's historical failure is fixed.
+- Wired the new real-storage test into existing GitHub/GitLab integration commands and `scripts/verify-local.ps1 -Integration`. Hosted pipeline execution is not claimed.
+- Fresh local verification: full backend suite with `npm test --prefix server -- --test-concurrency=1`: **201 passed, 2 integration tests skipped**; the integration command below separately passed **12/12**, including those two existing persistence/restart checks. Python **42 passed**, Ruff passed, frontend **76 passed**. The initial unrestricted-parallel backend baseline had one pre-existing `queued API startup does not load inference SDKs` subprocess timeout (`ETIMEDOUT`,15s); it passed in the full sequential run. No timeout threshold was increased to hide the failure.
+
+Repeat the account matrix (external services are scripted):
+
+```powershell
+node --test --test-reporter=spec server/test/multi-account.test.js
+uv run --project agent-service --frozen pytest agent-service/tests/test_api.py -q
+# With local MongoDB on27017 and Azurite Queue on10001:
+$env:INTEGRATION_TESTS = 'true'
+try {
+  node --test --test-concurrency=1 --test-name-pattern='durable queue integration|real Mongo persists engine|four-account onboarding' server/test/webhook.test.js server/test/agent.integration.test.js server/test/multi-account.test.js
+} finally { Remove-Item Env:INTEGRATION_TESTS }
+```
+
+- **Read-only live diagnosis:** GitHub App currently subscribes to `pull_request`, uses JSON and the existing Malaysia West `/api/webhooks/github` URL with SSL verification enabled. GitHub's available recent-delivery summary included an `installation_repositories/added` event on **2026-11-29T10:05:38.765Z** with HTTP500. That was **not a PR delivery**, and its root cause has not been established. A fresh signed ignored installation event returned HTTP200/`ignored` on the live endpoint without creating a review or sending email. This is reachability/handler evidence, not a fresh-account PR review.
+- The initial regression work made no account, repository/PR, OAuth-grant, model, email, deployment, commit or push changes. The owner subsequently requested focused commits, GitHub publication and a test feature PR. `feature/test-multi-account-review` branches from `feat/bounded-python-review-agent`; the PR targets that working branch so unrelated historical changes from the older `main` do not enter the review. README now links directly to the test sources and explains their limits.
+- Independent pre-publication review reproduced a local fixture `ECONNRESET` once while the first worker lazily initialized its graph; an immediate rerun passed. Local fixture requests now use `Connection: close` to avoid stale idle socket reuse across that initialization. This changes the test harness only, not production transport settings.
+- Live fresh-account installation/consent, GitHub delivery and actual model quality still need separate acceptance evidence. A third-party provider cannot be guaranteed to succeed on every request; uncertain outcomes remain inspectable and must not be disguised as successful AI reviews. Publishing these tests does not deploy the worker fix.
