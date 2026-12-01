@@ -12,6 +12,8 @@ export default function AiStatusPanel({ analysis, files }) {
       <div>
         <strong>{aiReview.label}</strong>
         <p>{aiReview.message}</p>
+        <details className="ai-run-disclosure">
+          <summary>Model, context &amp; delivery details</summary>
         {(analysis.aiProvider || analysis.aiModel) && (
           <p>
             Provider:{' '}
@@ -26,8 +28,8 @@ export default function AiStatusPanel({ analysis, files }) {
             AI input: {analysis.aiCoverage.analyzedFiles ?? 0} of{' '}
             {analysis.aiCoverage.totalFiles ?? files.length} fetched files included;{' '}
             {analysis.aiCoverage.skippedFiles?.length || 0} skipped;{' '}
-            {analysis.aiCoverage.truncatedFiles?.length || 0} limited patches. Prepared input does not confirm
-            a successful AI review.
+            {analysis.aiCoverage.truncatedFiles?.length || 0} limited patches. Coverage describes the supplied
+            input, not the quality of the review.
           </p>
         )}
         {analysis.aiCoverage && (
@@ -145,6 +147,7 @@ export default function AiStatusPanel({ analysis, files }) {
             . Findings still require current code evidence.
           </p>
         )}
+        </details>
       </div>
     </section>
   );

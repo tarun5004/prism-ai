@@ -9,7 +9,7 @@ import AgentActivity from './AgentActivity.jsx';
 import ReviewApproval from './ReviewApproval.jsx';
 
 export default function AnalysisReport({ analysis, userId = 'local' }) {
-  const [activeView, setActiveView] = useState(analysis.sample ? 'findings' : 'overview');
+  const [activeView, setActiveView] = useState(analysis.findings?.length ? 'findings' : 'overview');
   const [focusLocation, setFocusLocation] = useState(null);
   const findings = analysis.findings || [];
   const aiFindingCount = findings.filter((finding) => finding.source === 'ai').length;
@@ -112,7 +112,7 @@ export default function AnalysisReport({ analysis, userId = 'local' }) {
         <div className="risk-summary">
           <div>
             <span className="summary-number">{findings.length}</span>
-            <span className="summary-label">findings</span>
+            <span className="summary-label">review items</span>
             <small>{aiFindingCount} AI {aiFindingCount === 1 ? 'finding' : 'findings'} · {ruleSignalCount} rule {ruleSignalCount === 1 ? 'signal' : 'signals'}</small>
           </div>
           <div>
@@ -164,8 +164,6 @@ export default function AnalysisReport({ analysis, userId = 'local' }) {
           </nav>
           <div className="review-panel" id="review-panel" role="region" aria-label="Review panel">
             <AiStatusPanel analysis={analysis} files={files} />
-            <AgentActivity agent={analysis.aiDiagnostics?.agent} files={files} onNavigate={setFocusLocation} />
-            <ReviewApproval key={analysis.id} analysis={analysis} />
 
             <ReviewOverview
               active={activeView === 'overview'}
@@ -181,6 +179,10 @@ export default function AnalysisReport({ analysis, userId = 'local' }) {
               userId={userId}
               onNavigate={setFocusLocation}
             />
+            <div className="review-run-details">
+              <AgentActivity agent={analysis.aiDiagnostics?.agent} files={files} onNavigate={setFocusLocation} />
+              <ReviewApproval key={analysis.id} analysis={analysis} />
+            </div>
           </div>
         </aside>
       </div>

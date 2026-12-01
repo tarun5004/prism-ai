@@ -12,16 +12,17 @@ export default function ReviewOverview({ active, review, analysis, files, onNavi
     <div hidden={!active}>
       {review && (
         <section className="report-section contextual-review" aria-labelledby="ai-review-title">
-          <p className="section-label">Contextual AI review · advisory</p>
-          <h2 id="ai-review-title">What changed and why it matters</h2>
-          <p className="review-summary">{review.summary}</p>
-          <p className="review-recommendation">
-            {recommendationLabels[review.recommendation] || 'Human review required'}
-          </p>
-          <p className="muted-text">
-            This recommendation covers only the supplied context. It is not merge approval; verify findings
-            and run your tests.
-          </p>
+          <div className="review-summary-card">
+            <p className="section-label">Contextual AI review · advisory</p>
+            <h2 id="ai-review-title">Review summary</h2>
+            <p className="review-summary">{review.summary}</p>
+            <p className="review-recommendation">
+              {recommendationLabels[review.recommendation] || 'Human review required'}
+            </p>
+            <p className="muted-text">
+              Covers supplied context only. Verify findings and run tests before merging.
+            </p>
+          </div>
           <h3>Change walkthrough</h3>
           {(review.walkthrough || []).map((item, index) => (
             <article className="review-item" key={index}>

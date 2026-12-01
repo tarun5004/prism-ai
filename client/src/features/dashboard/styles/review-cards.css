@@ -1,0 +1,114 @@
+/* Use the workspace's existing GitHub Dark tokens for review content. */
+.workspace-theme .ai-run-disclosure { margin-top: 0.6rem; font-size: 0.75rem; }
+.workspace-theme .ai-run-disclosure > summary { color: var(--muted); cursor: pointer; }
+.workspace-theme .finding-group + .finding-group { margin-top: 1.5rem; }
+.workspace-theme .finding-group-heading { margin-bottom: 0.8rem; }
+.workspace-theme .finding-group-heading h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.workspace-theme .finding-group-heading h3 span {
+  padding: 0.1rem 0.45rem;
+  border-radius: 1rem;
+  background: var(--surface-subtle);
+  font-size: 0.7rem;
+}
+.workspace-theme .finding-group-heading p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+.workspace-theme .review-panel .finding-card {
+  display: block;
+  margin-top: 0.75rem;
+  padding: 1rem;
+  border-radius: 8px;
+  background: var(--page-bg);
+  overflow-wrap: anywhere;
+}
+.workspace-theme .finding-card-ai { border-top: 2px solid var(--accent); }
+.workspace-theme .finding-card-rule { border-top: 2px solid var(--border-strong); }
+.workspace-theme .finding-meta { flex-wrap: wrap; gap: 0.4rem; }
+.workspace-theme .finding-meta .finding-icon { width: 1.6rem; height: 1.6rem; }
+.workspace-theme .finding-meta .finding-icon.medium { color: var(--warning); background: var(--warning-soft); }
+.workspace-theme .finding-category { font-family: inherit; font-size: 0.7rem; text-transform: none; }
+.workspace-theme .severity { font-size: 0.65rem; text-transform: capitalize; }
+.workspace-theme .severity.low { color: var(--accent); background: var(--accent-soft); }
+.workspace-theme .severity.unknown { color: var(--muted); background: var(--surface-subtle); }
+.workspace-theme .finding-card h3 { margin: 0.85rem 0 0.6rem; font-size: 1rem; }
+.workspace-theme .finding-location {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.workspace-theme .finding-location > svg { flex-shrink: 0; }
+.workspace-theme .finding-location > span { min-width: 0; }
+.workspace-theme .finding-location button { width: 100%; justify-content: flex-start; font-size: 0.72rem; }
+.workspace-theme .finding-detail { margin-top: 1rem; }
+.workspace-theme .finding-detail h4 {
+  margin: 0 0 0.4rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.workspace-theme .finding-detail p { color: var(--ink); font-size: 0.82rem; line-height: 1.7; }
+.workspace-theme .finding-detail .finding-evidence { margin: 0; border-radius: 5px; line-height: 1.7; }
+.workspace-theme .finding-fix {
+  padding: 0.8rem;
+  border: 1px solid var(--success-border);
+  border-radius: 5px;
+  background: var(--success-soft);
+}
+.workspace-theme .finding-fix h4 { color: var(--success); }
+.workspace-theme .finding-fix p { white-space: pre-wrap; }
+.workspace-theme .finding-card .finding-signal-note {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.workspace-theme .finding-feedback-disclosure {
+  margin-top: 1rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.8rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.workspace-theme .finding-feedback-disclosure summary { cursor: pointer; }
+.workspace-theme .finding-feedback { margin-top: 0.8rem; border: 0; padding-top: 0; }
+.workspace-theme .review-summary-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  background: var(--page-bg);
+}
+.workspace-theme .review-summary-card h2 { margin-top: 0.5rem; }
+.workspace-theme .review-summary-card .muted-text { margin-bottom: 0; font-size: 0.75rem; line-height: 1.6; }
+.workspace-theme .review-item {
+  margin-top: 0.75rem;
+  padding: 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--page-bg);
+}
+.workspace-theme .review-item h4 { color: var(--accent); line-height: 1.6; }
+.workspace-theme .review-item > p { margin-top: 0.5rem; color: var(--ink); font-size: 0.82rem; }
+.workspace-theme .review-item .review-reference + .review-reference { margin-top: 0.8rem; }
+.workspace-theme .review-run-details { margin-top: 1.5rem; border-top: 1px solid var(--border); }
+
+@media (max-width: 480px) {
+  .workspace-theme .review-panel { padding: 0.75rem; }
+  .workspace-theme .review-panel .finding-card { padding: 0.85rem; }
+  .workspace-theme .finding-location button { text-align: left; white-space: normal; }
+}
