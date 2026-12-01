@@ -133,9 +133,12 @@ npm run build
 
 Use `scripts/verify-local.ps1 -Integration` for isolated real MongoDB/Azurite checks, and `-Docker` to build both images. Local services/Docker must be running; these checks use owned fixtures and mocked external transports. See [setup](docs/SETUP.md#verification) for commands and evaluator usage. `npm run test:gemini --prefix server` is a separate **live provider call**, excluded from the offline checks.
 
+**Multi-account regressions:** [Node acceptance tests](server/test/multi-account.test.js) exercise four synthetic accounts through installation setup, independent OAuth sessions, Selected/All repository discovery, signed PR events, worker processing and access-controlled reports. They cover duplicates, queue outages, missing context, invalid output and uncertain timeouts. [Python API tests](agent-service/tests/test_api.py) separately verify concurrent LangGraph/tool context isolation. GitHub and model responses are scripted; the integration variant uses real local MongoDB/Azurite. These checks validate workflow behavior, not four real GitHub signups or live model accuracy. Failure records and repeat commands are in the [verification ledger](docs/FEATURE_ROADMAP.md).
+
 | Evidence | What it establishes |
 | --- | --- |
-| Release checks | 40 Python tests, Ruff, 187 Node tests with 2 opt-in integration skips, 68 frontend tests, 7 scorer tests and client build; both opt-in real Mongo/Azurite integration suites passed separately |
+| Local regression checks (2026-12-01) | 201 Node tests passed with 2 opt-in integration skips, 42 Python tests, Ruff and 76 frontend tests passed; the separate real Mongo/Azurite run passed 12 checks, including the skipped persistence/restart tests |
+| Earlier agent release checks | 40 Python tests, Ruff, 187 Node tests with 2 opt-in integration skips, 68 frontend tests, 7 scorer tests and client build; both opt-in real Mongo/Azurite integration suites passed separately |
 | Real Node HTTP → FastAPI → Gemini smoke | One correct Boolean-bug finding with a validated report: 12.259 seconds, 4,101 reported tokens |
 | Azure queue → private Python agent → saved report | Owned changed-line regression identified; valid review, 3 provider requests, 13.598 seconds agent time, 5,016 reported tokens. Partial coverage: two related-test candidates unavailable |
 | Owned evaluation cases | Regression coverage for bugs, correct code, injected instructions and missing context; not independent adjudication |
