@@ -1,4 +1,6 @@
 import json
+import copy
+from concurrent.futures import ThreadPoolExecutor
 
 from fastapi.testclient import TestClient
 
@@ -57,3 +59,56 @@ def test_actual_api_runs_graph_and_reports_uncertain_without_replay(request_data
     assert "agent_review" in caplog.text
     assert "return !isDraft" not in caplog.text
     assert "local-unit-test-service-token-only" not in caplog.text
+
+
+def test_four_concurrent_scopes_keep_graph_tools_and_context_request_local(request_data):
+    from app.config import Settings
+    from app.main import create_app
+    from app.review.llm_client import ModelReply, ModelUncertain
+    from test_graph import output
+
+    class ScopedModel:
+        provenance = "scripted-fixture"
+
+        def decide(self, request, observations, *, timeout):
+            if request.scope.installationId == 4:
+                raise ModelUncertain()
+            if any("tool" in observation for observation in observations):
+                return ModelReply({"action": "finish", "calls": []}, None)
+            return ModelReply({"action": "tools", "calls": [{"name": "read_source_window", "arguments": {
+                "sourceId": "source-1", "startLine": 1, "endLine": 1}}]}, None)
+
+        def draft(self, request, selected, observations, *, timeout):
+            # Same source ID and path in all four requests must resolve to this
+            # request's contents, even when the other graphs run concurrently.
+            assert len(selected) == 1
+            assert selected[0]["code"] == f"// context for installation {request.scope.installationId}"
+            result = output()
+            result["review"]["summary"] = f"Policy review for installation {request.scope.installationId}."
+            return ModelReply(result, None)
+
+    requests = []
+    for installation_id in range(1, 5):
+        snapshot = copy.deepcopy(request_data)
+        snapshot["reviewId"] = f"concurrent-scope-{installation_id}"
+        snapshot["scope"]["installationId"] = installation_id
+        snapshot["scope"]["repository"] = f"account-{installation_id}/demo"
+        snapshot["sources"][0]["code"] = f"// context for installation {installation_id}"
+        requests.append(snapshot)
+
+    with TestClient(create_app(Settings(service_token="local-unit-test-service-token-only", model="scripted"), ScopedModel())) as api:
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            responses = list(pool.map(lambda snapshot: api.post("/v1/reviews", headers=headers(), json=snapshot), requests))
+    for snapshot, response in zip(requests, responses):
+        if snapshot["scope"]["installationId"] == 4:
+            assert response.status_code == 504
+            assert response.json() == {"errorCode": "MODEL_REQUEST_UNCERTAIN"}
+            continue
+        assert response.status_code == 200
+        result = response.json()
+        assert result["status"] == "completed"
+        assert result["reviewId"] == snapshot["reviewId"]
+        assert result["scope"] == snapshot["scope"]
+        assert result["diagnostics"]["events"][0]["tool"] == "read_source_window"
+        assert result["diagnostics"]["events"][0]["status"] == "ok"
+        assert result["diagnostics"]["provenance"] == "scripted-fixture"
