@@ -8,3 +8,6 @@
 @import './styles/footer.css';
 @import './styles/responsive.css';
 @import './styles/storytelling.css';
+@import './styles/theme-foundation.css';
+@import './styles/theme-sections.css';
+@import './styles/theme-illustrations.css';

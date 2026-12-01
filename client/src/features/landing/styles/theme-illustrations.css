@@ -1,0 +1,62 @@
+/* Keep the 3D geometry and pointer behavior; replace the saturated stage materials. */
+.landing .prism-scene.thought-scene { --scene-accent: #08752f; background: var(--surface-soft); border: 1px solid var(--line); border-radius: 16px; }
+.landing .thought-scene[data-color='blue'] { background: #f4f8f6; }
+.landing .thought-scene[data-color='green'] { background: var(--surface-green); }
+.landing .scene-meta { color: var(--subtle); }
+.landing .scene-grid { background-image: linear-gradient(#08752f08 1px, transparent 1px), linear-gradient(90deg, #08752f08 1px, transparent 1px); }
+.landing .thought-stage .orbit { border-color: #91b79d; opacity: 0.5; }
+.landing .thought-stage .orbit-two { border-color: #a9bdb0; opacity: 0.4; }
+.landing .scene-bracket { color: var(--brand-dark); }
+.landing .thought-option { background: #ffffff; border-color: var(--line); color: var(--text); border-radius: 9px; box-shadow: 0 4px 12px #143c210b; }
+.landing .thought-option:hover:not(:disabled), .landing .thought-option[aria-pressed='true'] { background: var(--brand-soft); border-color: #9ac6a7; color: var(--brand-dark); }
+.landing .thought-bubble { background: #ffffff; border: 1px solid var(--line); border-top: 3px solid var(--brand-green); border-radius: 14px; box-shadow: 0 12px 30px #143c2110; }
+.landing .thought-bubble :is(p, small) { color: var(--subtle); }
+.landing .thought-bubble code { background: var(--surface-soft); border-radius: 7px; color: var(--brand-dark); }
+.landing .thought-bubble > i, .landing .thought-bubble > b { background: #ffffff; border-color: var(--line); }
+.landing .mascot-controls { border-color: var(--line); }
+.landing .mascot-controls button { background: #ffffff; border: 1px solid #b8c9bd; border-radius: 8px; color: var(--brand-dark); }
+.landing .mascot-controls button:hover { background: var(--brand-soft); }
+.landing .mascot-controls > span { color: var(--subtle); }
+.landing > .cursor-cubes { opacity: 0.36; }
+.landing .robot-head { background: linear-gradient(135deg, #ffffff, #dce7df); border-color: #496354; box-shadow: inset 5px 5px 0 #ffffff, inset -10px -8px 0 #bdcec3, 10px 9px 0 #627d6d; }
+.landing .robot-visor { background: linear-gradient(135deg, #1e352a, #0c1c13); border-color: #496354; box-shadow: inset 0 5px 9px #0009, 0 3px 0 #f2f8f4; }
+.landing .robot-ear, .landing .ear-right { background: #719782; border-color: #365b44; }
+.landing .robot-serial { color: #3c5d49; }
+.landing .robot-body { background: linear-gradient(135deg, #f2f8f4, #b9d5c3); border-color: #3c624b; box-shadow: inset 4px 4px 0 #ffffff, inset -8px -6px 0 #96b69f, 8px 8px 0 #4c735b; }
+.landing .robot-arm { background: linear-gradient(90deg, #abc5b4, #e2eee6); border-color: #456b53; box-shadow: 4px 4px 0 #7b9a85; }
+.landing .robot-arm span { background: #d3e5d9; border-color: #456b53; }
+.landing .robot-cheeks i { background: #82a68f; opacity: 0.6; }
+.landing .robot-light { background: #0b8f38; }
+
+.landing .context-illustration { background: var(--surface-soft); border-radius: 14px 14px 0 0; }
+.landing .context-station { color: var(--text); }
+.landing .context-station-icon { background: #ffffff; color: var(--brand-dark); border-color: #bdcfc3; border-radius: 9px; box-shadow: 0 6px 0 #dae5de; }
+.landing .context-station[data-reached='true'] .context-station-icon { background: var(--brand-soft); }
+.landing .context-station[aria-pressed='true'] .context-station-icon { background: var(--brand-dark); color: #ffffff; box-shadow: 0 8px 0 #a6c5b0; }
+.landing .context-rail { background: #dce8e0; }
+.landing .context-rail > span, .landing .context-packet { background: var(--brand-green); }
+.landing .context-packet { border-color: var(--brand-dark); }
+.landing .request-architecture { background: var(--surface-soft); }
+.landing .request-toolbar, .landing .request-scrubber, .landing .request-scenario { background: #ffffff; border-color: var(--line); }
+.landing .request-toolbar :is(p, .engineering-badge), .landing .request-scenario :is(label, span) { color: var(--subtle); }
+.landing .request-toolbar button { background: var(--brand-dark); border-color: var(--brand-dark); border-radius: 9px; color: #ffffff; }
+.landing .request-toolbar button:hover:not(:disabled) { background: #065e26; }
+.landing .request-platform, .landing .request-platform:is(:hover, [aria-pressed='true']) { color: var(--text); }
+.landing .request-platform small { color: var(--subtle); }
+.landing .platform-top { background: #ffffff; border-color: #bdcfc3; box-shadow: 0 9px 0 #d4e1d9, 0 11px 0 #9ab4a3, 0 17px 13px #143c2114; }
+.landing .request-platform[data-reached='true'] .platform-top { background: var(--brand-soft); border-color: #8eb69a; }
+.landing .request-platform[aria-pressed='true'] .platform-top { background: var(--brand-dark); color: #ffffff; border-color: var(--brand-dark); box-shadow: 0 12px 0 #b2cdbb, 0 14px 0 #648870, 0 23px 20px #143c211a; }
+.landing .request-route .route-trace { stroke: var(--brand-green); }
+.landing .request-packet { fill: var(--brand-dark); stroke: #ffffff; }
+.landing .request-scrubber button { background: var(--surface-green); color: var(--brand-dark); border-color: var(--line); border-radius: 8px; }
+.landing .request-scrubber button:hover:not(:disabled) { background: var(--brand-soft); }
+.landing .request-scrubber label { color: var(--subtle); }
+.landing .request-scrubber input { accent-color: var(--brand-green); }
+.landing .request-checkpoint-detail { background: #ffffff; }
+.landing .request-payload { background: var(--surface-soft); border-color: var(--line); border-radius: 10px; }
+.landing .request-payload > span { color: var(--subtle); }
+.landing .request-payload > code { color: var(--brand-dark); }
+.landing .request-scenario select { color: var(--text); background: #ffffff; border-color: #bac6be; border-radius: 8px; }
+@media (prefers-reduced-motion: reduce) {
+  .landing .capability-grid .color-card:is(:hover, :focus-within) { transform: none; }
+}

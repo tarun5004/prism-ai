@@ -1,0 +1,78 @@
+/* White surfaces and deliberate selection states, using the existing components. */
+.landing .capability-grid { border: 0; gap: 16px; }
+.landing .capability-grid .color-card { padding: 27px; border: 1px solid var(--line); border-radius: 14px; background: #ffffff; box-shadow: var(--theme-shadow); }
+.landing .capability-grid .color-card:is(:hover, :focus-within) { background: #ffffff; border-color: #9ac6a7; box-shadow: 0 8px 24px #143c2110; transform: translateY(-3px); }
+.landing .capability-grid .color-card:hover::before { opacity: 0.045; }
+.landing .capability-meta { margin-bottom: 32px; }
+.landing .capability-meta > svg { color: var(--brand-dark); }
+.landing .capability-grid h3 { font-size: 18px; }
+.landing .capability-grid p { color: var(--subtle); font-size: 13px; }
+.landing .capability-grid .capability-example { padding: 14px; border-radius: 8px; border-left: 0; border-top: 1px solid var(--line); background: var(--surface-soft); color: var(--subtle); font-size: 12px; }
+.landing .capability-example > span { color: var(--brand-dark); font-family: Inter, sans-serif; font-weight: 600; font-size: 9px; }
+.landing :is(.optional-integrations-visible, .pipeline-explorer, .request-architecture, .onboarding-layout, .cold-start-note) { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--theme-shadow); }
+.landing .optional-integrations-visible { background: var(--surface-soft); padding: 30px; }
+.landing .optional-grid article { border: 1px solid var(--line); border-radius: 10px; background: #ffffff; }
+.landing .optional-grid article > span { border-radius: 5px; background: var(--brand-soft); color: var(--brand-dark); }
+.landing :is(.optional-heading > p, .optional-grid p, .pipeline-detail > p, .semantic-branch p, .semantic-branch li span, .onboarding-detail p, .onboarding-detail small, .request-checkpoint-detail p, .cloud-facts p) { color: var(--subtle); }
+.landing .pipeline-explorer > ol { background: #ffffff; }
+.landing .pipeline-explorer button { border-left-width: 3px; border-left-color: transparent; }
+.landing .pipeline-explorer button:is(:hover, [aria-pressed='true']) { background: var(--surface-green); border-left-color: var(--brand-green); color: var(--text); }
+.landing .pipeline-explorer strong { font-weight: 600; }
+.landing .pipeline-detail { background: var(--surface-soft); }
+.landing .pipeline-detail .pipeline-outcome { color: var(--brand-dark); }
+.landing .pipeline-code { background: #0d1712; border-radius: 9px; }
+.landing .semantic-branch { background: #ffffff; border: 1px solid var(--line); border-radius: 0 0 14px 14px; margin-top: -1px; }
+.landing .engineering-badge { color: var(--brand-dark); border-color: var(--line); }
+.landing .agent-limits { color: var(--text); background: var(--surface-soft); border-radius: 12px 12px 0 0; }
+.landing .agent-review-flow { border-radius: 0 0 12px 12px; overflow: hidden; }
+.landing .agent-review-flow li { background: #ffffff; border-top-width: 2px; }
+.landing .onboarding-steps button { border-left-width: 3px; border-left-color: transparent; }
+.landing .onboarding-steps button[aria-pressed='true'], .landing .onboarding-steps button:hover:not(:disabled), .landing .onboarding-steps button[aria-pressed='false']:hover:not(:disabled) { color: var(--text); background: var(--surface-green); border-left-color: var(--brand-green); }
+.landing .onboarding-detail[data-color] { background: var(--surface-soft); }
+.landing .onboarding-detail .step-watermark { color: var(--brand-green); opacity: 0.12; }
+.landing .onboarding-mini-flow > span { border-color: var(--line); border-radius: 7px; background: #ffffff; }
+.landing .home-workspace { border: 1px solid #263c30; border-radius: 14px; background: #101b15; box-shadow: var(--theme-shadow); }
+.landing .home-workspace h2 { color: #f5faf6; }
+.landing .home-workspace :is(p, .landing-eyebrow) { color: #b5c9bc; }
+.landing .home-workspace-actions button { border-color: #567461; border-radius: 8px; }
+.landing .delivery-switch { border-radius: 12px 12px 0 0; overflow: hidden; }
+.landing .delivery-detail { background: var(--surface-soft); border-radius: 0 0 12px 12px; }
+.landing .delivery-stages { border-radius: 10px; overflow: hidden; background: #ffffff; }
+.landing .delivery-node { box-shadow: 0 4px 0 #d9e6dd; border-color: #b6cdbd; background: #ffffff; color: var(--brand-dark); }
+.landing .delivery-stages button[aria-pressed='true'] .delivery-node { background: var(--brand-dark); color: #ffffff; box-shadow: 0 6px 0 #b6cdbd; }
+.landing .delivery-node small { background: var(--brand-dark); color: #ffffff; }
+.landing .delivery-truth { border-radius: 10px; border-left-color: var(--brand-green); background: var(--surface-soft); }
+.landing .landing-final-cta { border: 1px solid var(--line); border-radius: 16px; background: var(--surface-soft); }
+.landing .closing-switch button { background: #ffffff; }
+.landing .closing-switch button:is(:hover, [aria-pressed='true']) { background: var(--brand-soft); color: var(--text); box-shadow: inset 0 -2px var(--brand-green); }
+.landing .footer-links { padding-inline: 0; }
+.landing .footer-links > div a:is(:hover, :focus-visible) { background: var(--surface-green); border-color: var(--brand-green); }
+.landing .closing-beams { opacity: 0.55; }
+.landing .footer-spark { color: var(--brand-green); }
+
+/* Product examples retain a distinct, readable code surface. */
+.landing .showcase-card { background: #ffffff; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--theme-shadow); }
+.landing .showcase-card[data-expanded='true'] { border-color: #a3c7ae; box-shadow: 0 10px 24px #143c2110; }
+.landing .showcase-card-trigger { color: var(--text); }
+.landing .showcase-card-trigger:hover:not(:disabled), .landing .showcase-card-trigger[aria-expanded='true'] { background: var(--surface-green); color: var(--brand-dark); }
+.landing :is(.showcase-teaser, .preview-review p, .preview-review > small) { color: var(--subtle); }
+.landing .product-preview { background: #ffffff; color: var(--text); border-color: var(--line); border-radius: 9px; }
+.landing .preview-bar { color: var(--subtle); background: var(--surface-soft); border-color: var(--line); }
+.landing .preview-chip { color: var(--brand-dark); background: var(--brand-soft); border-color: #cfe6d5; border-radius: 5px; }
+.landing .showcase-card .preview-review h3 { color: var(--text); }
+.landing .preview-code { background: #0d1117; color: #f0f6fc; border-color: #3d444d; border-radius: 7px; }
+.landing .preview-code > div > span { color: #9198a1; }
+.landing .preview-code .preview-added { background: #122b1b; color: #aff5b4; }
+.landing .preview-code .preview-deleted { background: #351a1b; color: #ffdcd7; }
+.landing .evidence-workbench { background: #151b23; color: #f0f6fc; border-color: #3d444d; border-radius: 14px; box-shadow: 0 8px 28px #101b1510; }
+.landing .evidence-code { background: #0d1117; }
+.landing .evidence-findings button { color: #d1d9e0; }
+.landing .evidence-findings button[aria-pressed='true'] { background: #1b3024; border-left-color: #3fb950; }
+.landing .evidence-code pre [data-highlighted='true'] { border-left-color: #3fb950; background: #173321; }
+.landing .evidence-title > span:last-child, .landing .evidence-file > span, .landing .finding-index, .landing .example-detail > code { color: #7ee787; }
+.landing .example-badge { color: #aff5b4; background: #1b3024; border-radius: 4px; }
+@media (max-width: 700px) {
+  .landing .capability-grid .color-card { padding: 24px; }
+  .landing .optional-integrations-visible { padding: 22px; }
+  .landing .footer-links { padding-inline: 18px; }
+}

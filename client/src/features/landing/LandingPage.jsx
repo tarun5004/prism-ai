@@ -28,7 +28,7 @@ export default function LandingPage({ onNavigate, ...connection }) {
     </RouteLink>
   );
   return (
-    <div className="landing">
+    <div className="landing landing-enterprise">
       <CursorCubes />
       <a className="skip-link" href="#landing-main">
         Skip to content
